@@ -1,0 +1,377 @@
+---
+// Maecenas Reading List 2026 - Complete Astro Conversion
+import Navigation from '../components/Navigation.astro';
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maecenas // Reading List 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <div class="scroll-track" id="scroll-track">
+        <div class="scroll-thumb" id="scroll-thumb"></div>
+    </div>
+
+    <header>
+        <button class="header__button nav-btn-js" type="button" data-open="false"></button>
+        <nav class="header__nav nav-js" data-active="false">
+            <ul class="header__menu">
+                <li class="header__menu-item"><a href="/" class="nav-link-js">Home</a></li>
+                <li class="header__menu-item"><a href="#shelf" class="nav-link-js">Shelf</a></li>
+                <li class="header__menu-item"><a href="/articles" class="nav-link-js">Articles</a></li>
+                <li class="header__menu-item"><a href="/quotes" class="nav-link-js">Quotes</a></li>
+            </ul>
+            <div class="p-8 text-[#ffff66] opacity-30 text-xs tracking-widest uppercase">
+                Archive // 2026
+            </div>
+        </nav>
+    </header>
+
+    <main id="main-scroll">
+        <section class="snap-section hero-banner" id="hero">
+            <canvas id="gl-canvas"></canvas>
+            <div class="title-frame">
+                <h1 class="page-title-style">Personal Readings</h1>
+            </div>
+        </section>
+
+        <section class="snap-section snap-section--top" id="shelf">
+            <div class="section-container">
+                <h2 class="h-uppercase mb-10 border-b-2 border-black pb-1 inline-block">Visual Shelf</h2>
+                <div class="shelf-container">
+                    <div class="cover-wrapper clipped-img">
+                        <a href="#"><img src="https://ecx.images-amazon.com/images/I/51CkKdZ4CfL._SX246_BO1,204,203,200_.jpg" alt="Book Cover" /></a>
+                    </div>
+                    <div class="cover-wrapper clipped-img">
+                        <a href="#"><img src="https://images-na.ssl-images-amazon.com/images/I/51ZRCpWhZVL._SX335_BO1,204,203,200_.jpg" alt="Book Cover" /></a>
+                    </div>
+                    <div class="cover-wrapper clipped-img">
+                        <a href="#"><img src="https://images-na.ssl-images-amazon.com/images/I/51lILnrBZ3L._SX329_BO1,204,203,200_.jpg" alt="Book Cover" /></a>
+                    </div>
+                    <div class="cover-wrapper clipped-img">
+                        <a href="#"><img src="https://images-na.ssl-images-amazon.com/images/I/51IyB4ClXTL._SX329_BO1,204,203,200_.jpg" alt="Book Cover" /></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="snap-section snap-section--top" id="reviews">
+            <div class="section-container">
+                <h2 class="h-uppercase mb-10 border-b-2 border-black pb-1 inline-block">In-Depth // Reviews</h2>
+                <div class="space-y-6">
+                    <div class="max-w-lg mx-auto w-full">
+                        <div class="border-outer" style="--corner-size: 1.25rem;">
+                            <div class="border-inner">
+                                <h2 class="vertical-title">REVOLUTIONARY SUICIDE</h2>
+                                <div class="flex-grow flex flex-col justify-between">
+                                    <div>
+                                        <p class="h-uppercase opacity-60 mb-0.5">Author</p>
+                                        <p class="text-lg font-bold mb-1">Huey P. Newton</p>
+                                        <div class="text-[10px] tracking-widest mb-1">★★★★★</div>
+                                    </div>
+                                    <input type="checkbox" id="rev-1" class="expand-toggle" />
+                                    <div class="review-panel">
+                                        "A foundational text for understanding radical self-determination. Newton's prose is as sharp as his political analysis."
+                                    </div>
+                                    <label for="rev-1" class="cursor-pointer text-[10px] underline mt-2 h-uppercase">+Read Thoughts</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="max-w-lg mx-auto w-full">
+                        <div class="border-outer" style="--corner-size: 1.25rem;">
+                            <div class="border-inner">
+                                <h2 class="vertical-title">THE NEW JIM CROW</h2>
+                                <div class="flex-grow flex flex-col justify-between">
+                                    <div>
+                                        <p class="h-uppercase opacity-60 mb-0.5">Author</p>
+                                        <p class="text-lg font-bold mb-1">Michelle Alexander</p>
+                                        <div class="text-[10px] tracking-widest mb-1">★★★★★</div>
+                                    </div>
+                                    <input type="checkbox" id="rev-2" class="expand-toggle" />
+                                    <div class="review-panel">
+                                        "Essential reading on the systemic nature of mass incarceration. It deconstructs the illusion of a colorblind society."
+                                    </div>
+                                    <label for="rev-2" class="cursor-pointer text-[10px] underline mt-2 h-uppercase">+Read Thoughts</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="snap-section" id="digital">
+            <div class="section-container">
+                <h2 class="h-uppercase mb-4 border-b-2 border-black pb-1 inline-block">Digital // Articles</h2>
+                <div class="max-w-4xl mx-auto w-full">
+                    <a href="#" class="article-card">
+                        <div class="flex-grow pr-4">
+                            <p class="h-uppercase text-[10px] opacity-50 mb-1">The New Yorker // Jan 2026</p>
+                            <h3 class="font-black leading-tight">The Architecture of Silence</h3>
+                        </div>
+                        <div class="h-uppercase text-[10px]">Explore →</div>
+                    </a>
+                    <a href="#" class="article-card">
+                        <div class="flex-grow pr-4">
+                            <p class="h-uppercase text-[10px] opacity-50 mb-1">Longreads // Jan 2026</p>
+                            <h3 class="font-black leading-tight">Post-Truth Aesthetics</h3>
+                        </div>
+                        <div class="h-uppercase text-[10px]">Explore →</div>
+                    </a>
+                    <a href="#" class="article-card">
+                        <div class="flex-grow pr-4">
+                            <p class="h-uppercase text-[10px] opacity-50 mb-1">Wired // Feb 2026</p>
+                            <h3 class="font-black leading-tight">The Grid as Liberation</h3>
+                        </div>
+                        <div class="h-uppercase text-[10px]">Explore →</div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p class="h-uppercase">REPONO - TIRO // 2026</p>
+            <p class="text-xs mt-4 opacity-50 uppercase tracking-[0.4em]">Sam Lochrin</p>
+        </footer>
+    </main>
+
+    <script type="x-shader/vertex" id="vertex">#version 300 es 
+        in vec3 position;
+        in vec2 uv;
+        out vec2 v_uv;
+        void main() {
+            gl_Position=vec4(position, 1.0);
+            v_uv=uv;
+        }
+    </script>
+    <script type="x-shader/fragment" id="fragment">#version 300 es 
+        precision highp float;
+        uniform vec2 u_resolution;
+        uniform float u_time;
+        uniform float u_frame;
+        in vec2 v_uv;
+        out vec4 colour;
+
+        vec4 permute(vec4 x) { return mod(((x*34.0)+1.0)*x, 289.0); }
+        vec4 taylorInvSqrt(vec4 r) { return 1.79284291400159 - 0.85373472095314 * r; }
+
+        float snoise(vec3 v) {
+            const vec2 C=vec2(1.0/6.0, 1.0/3.0);
+            const vec4 D=vec4(0.0, 0.5, 1.0, 2.0);
+            vec3 i=floor(v + dot(v, C.yyy));
+            vec3 x0=v - i+dot(i, C.xxx);
+            vec3 g=step(x0.yzx, x0.xyz);
+            vec3 l=1.0 - g;
+            vec3 i1=min(g.xyz, l.zxy);
+            vec3 i2=max(g.xyz, l.zxy);
+            vec3 x1=x0 - i1+1.0 * C.xxx;
+            vec3 x2=x0 - i2+2.0 * C.xxx;
+            vec3 x3=x0 - 1.+3.0 * C.xxx;
+            i=mod(i, 289.0);
+            vec4 p=permute(permute(permute(i.z + vec4(0.0, i1.z, i2.z, 1.0))+ i.y + vec4(0.0, i1.y, i2.y, 1.0))+ i.x + vec4(0.0, i1.x, i2.x, 1.0));
+            float n_=1.0/7.0;
+            vec3 ns=n_ * D.wyz - D.xzx;
+            vec4 j=p - 49.0 * floor(p * ns.z *ns.z);
+            vec4 x_=floor(j * ns.z);
+            vec4 y_=floor(j - 7.0 * x_);
+            vec4 x=x_ *ns.x+ns.yyyy;
+            vec4 y=y_ *ns.x+ns.yyyy;
+            vec4 h=1.0 - abs(x) - abs(y);
+            vec4 b0=vec4(x.xy, y.xy);
+            vec4 b1=vec4(x.zw, y.zw);
+            vec4 s0=floor(b0)*2.0+1.0;
+            vec4 s1=floor(b1)*2.0+1.0;
+            vec4 sh=-step(h, vec4(0.0));
+            vec4 a0=b0.xzyw+s0.xzyw*sh.xxyy;
+            vec4 a1=b1.xzyw+s1.zzww*sh.zzww;
+            vec3 p0=vec3(a0.xy, h.x);
+            vec3 p1=vec3(a0.zw, h.y);
+            vec3 p2=vec3(a1.xy, h.z);
+            vec3 p3=vec3(a1.zw, h.w);
+            vec4 norm=taylorInvSqrt(vec4(dot(p0, p0), dot(p1, p1), dot(p2, p2), dot(p3, p3)));
+            p0 *=norm.x; p1 *=norm.y; p2 *=norm.z; p3 *=norm.w;
+            vec4 m=max(0.6 - vec4(dot(x0, x0), dot(x1, x1), dot(x2, x2), dot(x3, x3)), 0.0);
+            m=m * m;
+            return 42.0 * dot(m*m, vec4(dot(p0, x0), dot(p1, x1), dot(p2, x2), dot(p3, x3)));
+        }
+
+        vec2 getScreenSpace() {
+            return (gl_FragCoord.xy - 0.5 * u_resolution.xy) / min(u_resolution.y, u_resolution.x);
+        }
+
+        void main() {
+            vec2 uv=getScreenSpace();
+            uv.x+=-900.+u_time*.5;
+            float cells=4.0;
+            float stipes=40.;
+            float x_scaled=uv.x * cells;
+            float id=floor(x_scaled);
+            float local_x=fract(x_scaled);
+            float blend=smoothstep(0.85, 1.0, local_x);
+            float smooth_id=(id + blend)*.15;
+            float noise_z=u_time * .5+smooth_id;
+            float n=snoise(vec3(uv*2., noise_z)) * .5+snoise(vec3(uv*.5+1., noise_z));
+            float ng=n*stipes;
+            float aa=fwidth(sin(ng));
+            float r_sig=smoothstep(0., aa, sin(ng));
+            float g_sig=smoothstep(0., aa, sin(ng+.1));
+            float b_sig=smoothstep(0., aa, sin(ng+.2));
+            colour.r=0.5+0.5 * r_sig;
+            colour.g=0.5+0.5 * g_sig;
+            colour.b=0.2+0.3 * b_sig;
+            colour.a=1.0;
+        }
+    </script>
+</body>
+</html>
+
+<style is:global>
+    html { font-size: 16px; --radius: 0%; }
+    @media screen and (max-width: 768px) { html { font-size: 14px; } }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Playfair Display', serif; background-color: #ffff66; color: rgba(0, 0, 0, 0.9); line-height: 1.4; overflow: hidden; }
+    main::-webkit-scrollbar { display: none; }
+    main { scrollbar-width: none; height: 100vh; overflow-y: auto; scroll-snap-type: y mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; }
+    section.snap-section { height: 100vh; min-height: 600px; scroll-snap-align: center; display: flex; flex-direction: column; justify-content: center; position: relative; padding: clamp(1rem, 5vh, 4rem) 2rem; }
+    section.snap-section--top { justify-content: flex-start; padding-top: clamp(6rem, 12vh, 10rem); }
+    .scroll-track { position: fixed; right: clamp(1rem, 3vw, 2rem); top: 50%; transform: translateY(-50%); width: 1px; height: 20vh; background-color: rgba(0, 0, 0, 0.15); z-index: 90; pointer-events: none; opacity: 0; transition: opacity 0.4s ease; }
+    .scroll-track--visible { opacity: 1; }
+    .scroll-thumb { position: absolute; top: 0; right: -1px; width: 3px; height: 25%; background-color: black; transition: top 0.1s linear; }
+    header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 4vw, 3rem); display: flex; justify-content: flex-end; pointer-events: none; }
+    .header__button { z-index: 102; width: 50px; height: 50px; border-radius: 50%; background-color: black; border: 0; cursor: pointer; pointer-events: auto; position: relative; outline: none; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s; }
+    .header__button:hover { transform: scale(1.1); }
+    .header__button[data-open='true'] { background-color: #ffff66; }
+    .header__nav { background-color: black; position: fixed; overflow: hidden; z-index: 101; top: 0; left: 0; width: 100%; height: 100%; box-sizing: border-box; padding: 40px 30px; display: flex; flex-direction: column; justify-content: center; align-items: center; visibility: hidden; clip-path: circle(var(--radius) at calc(100% - 55px) 65px); transition: visibility 0s linear 0.5s; }
+    .header__nav[data-active='true'] { visibility: visible; transition: visibility 0s; }
+    .header__menu { padding: 0; margin: 0; list-style: none; text-align: center; }
+    .header__menu-item { font-size: clamp(3rem, 8vh, 6rem); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
+    .header__menu-item a { color: #ffff66; text-decoration: none; transition: font-style 0.2s; }
+    .header__menu-item a:hover { font-style: italic; text-decoration: line-through; }
+    .hero-banner { background-color: #ffff66; overflow: hidden; border-bottom: 2px solid black; }
+    #gl-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+    .title-frame { position: relative; z-index: 10; border-top: clamp(3px, 0.8vw, 6px) solid black; border-bottom: clamp(3px, 0.8vw, 6px) solid black; padding: clamp(2rem, 5vh, 3rem) clamp(2rem, 8vw, 6rem); display: inline-block; margin: 0 auto; max-width: 90vw; }
+    .page-title-style { font-size: clamp(3rem, 10vw, 8.5rem); line-height: 0.85; margin: 0; font-weight: 900; letter-spacing: -0.05em; color: black; text-transform: uppercase; text-shadow: 0 0 40px #ffff66; }
+    .section-container { max-width: 1100px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; max-height: 100%; }
+    .h-uppercase { font-size: 0.75rem; letter-spacing: 0.2ch; text-transform: uppercase; font-weight: 700; }
+    .shelf-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(1.5rem, 4vh, 3rem); width: 100%; max-width: 900px; margin: 0 auto; }
+    @media (min-width: 768px) { .shelf-container { grid-template-columns: repeat(4, 1fr); } }
+    .cover-wrapper { --corner-size: 1rem; background: black; padding: 1px; max-height: 45vh; overflow: hidden; }
+    .cover-wrapper img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(100%) contrast(110%); transition: filter 0.3s ease; }
+    .cover-wrapper:hover img { filter: grayscale(0%); }
+    .vertical-title { writing-mode: vertical-lr; transform: rotate(180deg); text-transform: uppercase; font-weight: 900; font-size: clamp(1rem, 2vh, 1.25rem); line-height: 1; border-left: 1px solid black; padding-left: 0.5rem; }
+    .border-inner { flex-grow: 1; background: #ffff66; padding: clamp(1rem, 2.5vh, 1.5rem); display: flex; flex-direction: row; gap: 1.5rem; position: relative; }
+    .review-panel { max-height: 0; overflow: hidden; transition: max-height 0.5s ease-out; font-style: italic; font-size: clamp(0.75rem, 1.5vh, 0.85rem); }
+    .expand-toggle:checked~.review-panel { max-height: 150px; margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid black; }
+    .article-card { border-bottom: 1px solid black; padding: clamp(1rem, 2.5vh, 1.5rem) 0; display: flex; justify-content: space-between; align-items: flex-end; transition: opacity 0.2s; }
+    .article-card h3 { font-size: clamp(1.1rem, 2.5vh, 1.75rem); }
+    .border-outer, .border-inner, .clipped-img { clip-path: polygon(var(--corner-size) 0%, calc(100% - var(--corner-size)) 0%, 100% var(--corner-size), 100% calc(100% - var(--corner-size)), calc(100% - var(--corner-size)) 100%, var(--corner-size) 100%, 0% calc(100% - var(--corner-size)), 0% var(--corner-size)); }
+    .border-outer { background: black; padding: 1px; display: flex; transition: transform 0.3s ease; }
+    footer { scroll-snap-align: end; background: black; color: #ffff66; text-align: center; padding: clamp(2rem, 6vh, 4rem) 2rem; }
+</style>
+
+<script>
+    import { Renderer, Uniform, Triangle, Program, Mesh, Vec2 } from "https://esm.sh/wtc-gl";
+
+    const navBtn = document.querySelector('.nav-btn-js');
+    const nav = document.querySelector('.nav-js');
+    const mainScroll = document.getElementById('main-scroll');
+    const scrollTrack = document.getElementById('scroll-track');
+    const scrollThumb = document.getElementById('scroll-thumb');
+    let menuOpen = false;
+    let scrollTimeout;
+
+    // Custom Scroll Indicator Logic
+    mainScroll.addEventListener('scroll', () => {
+        scrollTrack.classList.add('scroll-track--visible');
+        const scrollTop = mainScroll.scrollTop;
+        const scrollHeight = mainScroll.scrollHeight - mainScroll.clientHeight;
+        const scrollPercent = (scrollTop / scrollHeight) * 75;
+        scrollThumb.style.top = `${scrollPercent}%`;
+        clearTimeout(scrollTimeout);
+        scrollTimeout = setTimeout(() => {
+            scrollTrack.classList.remove('scroll-track--visible');
+        }, 1200);
+    });
+
+    function animateRadius(start, end, duration) {
+        const startTime = performance.now();
+        function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 5);
+            const current = start + (end - start) * ease;
+            document.documentElement.style.setProperty('--radius', `${current}%`);
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    navBtn.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        navBtn.setAttribute('data-open', menuOpen.toString());
+        if (menuOpen) {
+            nav.setAttribute('data-active', 'true');
+            animateRadius(0, 150, 800);
+        } else {
+            animateRadius(150, 0, 600);
+            setTimeout(() => { if (!menuOpen) nav.setAttribute('data-active', 'false'); }, 600);
+        }
+    });
+
+    document.querySelectorAll('.nav-link-js').forEach(link => {
+        link.addEventListener('click', () => { if (menuOpen) navBtn.click(); });
+    });
+
+    // WebGL Logic
+    const dpr = window.devicePixelRatio || 2;
+    const canvas = document.getElementById('gl-canvas');
+    const dimensions = new Vec2();
+    let playing = true;
+
+    const uniforms = {
+        u_time: new Uniform({ name: 'time', value: 0, kind: 'float' }),
+        u_resolution: new Uniform({ name: 'resolution', value: [0, 0], kind: 'float_vec2' }),
+        u_frame: new Uniform({ name: 'frame', value: 0, kind: 'float' })
+    };
+
+    const renderer = new Renderer({ canvas, dpr });
+    const { gl } = renderer;
+
+    const resize = () => {
+        const parent = canvas.parentElement;
+        const w = parent.clientWidth;
+        const h = parent.clientHeight;
+        dimensions.reset(w, h);
+        uniforms.u_resolution.value = dimensions.scaleNew(dpr).array;
+        renderer.dimensions = dimensions;
+    };
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    const geometry = new Triangle(gl);
+    const program = new Program(gl, {
+        vertex: document.getElementById('vertex').innerText,
+        fragment: document.getElementById('fragment').innerText,
+        uniforms
+    });
+
+    const mesh = new Mesh(gl, { geometry, program });
+    let lastTime = performance.now();
+
+    function render(t) {
+        const diff = t - lastTime;
+        lastTime = t;
+        if (playing) requestAnimationFrame(render);
+        uniforms.u_time.value += diff * 0.00005;
+        uniforms.u_frame.value += 1;
+        renderer.render({ scene: mesh });
+    }
+    requestAnimationFrame(render);
+</script>

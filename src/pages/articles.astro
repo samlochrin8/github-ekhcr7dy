@@ -1,0 +1,411 @@
+---
+// Maecenas // Digital Archive 2026 - Astro Conversion
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maecenas // Digital Archive 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+    <canvas id="gl-canvas"></canvas>
+
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+        <defs>
+            <mask id="halftone-mask">
+                <rect width="100%" height="100%" fill="black" />
+                <g id="mask-circles"></g>
+            </mask>
+        </defs>
+    </svg>
+
+    <header>
+        <button class="header__button nav-btn-js" type="button" data-open="false"></button>
+        <nav class="header__nav nav-js" data-active="false">
+            <ul class="header__menu">
+                <li class="header__menu-item"><a href="#">Index</a></li>
+                <li class="header__menu-item"><a href="#">Archive</a></li>
+                <li class="header__menu-item"><a href="#">About</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="halftone-hero">
+            <div class="halftone-container">
+                <div class="halftone-reveal"></div>
+            </div>
+
+            <div class="halftone-title-container">
+                <div class="title-base">
+                    <h1 class="text-[clamp(5rem,16vw,13rem)] font-black uppercase leading-[0.8] tracking-tighter">
+                        Articles
+                    </h1>
+                    <p class="h-uppercase opacity-80 mt-10 text-lg tracking-[0.6em]">Curated Articles & Writings</p>
+                </div>
+
+                <div class="title-reveal">
+                    <h1 class="text-[clamp(5rem,16vw,13rem)] font-black uppercase leading-[0.8] tracking-tighter">
+                        Articles
+                    </h1>
+                    <p class="h-uppercase opacity-80 mt-10 text-lg tracking-[0.6em]">Curated Articles & Writings</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="page-container">
+            <div class="article-grid">
+                <div class="featured-article">
+                    <div class="article-card">
+                        <div class="border-outer" style="--corner-size: 3rem;">
+                            <div class="border-inner">
+                                <div class="flex flex-col md:flex-row gap-8 items-start">
+                                    <div class="flex-1">
+                                        <span class="article-tag">FEATURED</span>
+                                        <span class="article-tag">NEW YORKER</span>
+                                        <h2 class="article-title text-[clamp(2.5rem,8vw,5rem)]">The Architecture of Silence</h2>
+                                        <p class="italic text-xl mb-6">How minimalist spaces in urban centers are redefining our psychological relationship with volume and void.</p>
+                                        <div class="mt-auto h-uppercase">Published Jan 12 // 14 min read</div>
+                                    </div>
+                                    <div class="w-full md:w-1/3 aspect-[4/5] bg-black overflow-hidden" style="clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem);">
+                                        <img src="https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&q=80&w=800" class="w-full h-full object-cover filter grayscale" alt="Architecture" />
+                                    </div>
+                                </div>
+                                <a href="#" class="mt-8 self-end font-bold text-xs uppercase underline tracking-widest hover:italic">Explore Longread →</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="article-card">
+                    <div class="border-outer">
+                        <div class="border-inner">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=800" alt="Abstract" />
+                            </div>
+                            <div>
+                                <span class="article-tag">PHILOSOPHY</span>
+                                <h3 class="article-title">Post-Truth Aesthetics</h3>
+                            </div>
+                            <div class="mt-10 flex justify-between items-end">
+                                <span class="h-uppercase opacity-50">Wired // Feb 02</span>
+                                <a href="#" class="h-uppercase underline">Read</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="article-card">
+                    <div class="border-outer">
+                        <div class="border-inner">
+                            <div class="card-image-wrapper">
+                                <img src="https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&q=80&w=800" alt="Tech" />
+                            </div>
+                            <div>
+                                <span class="article-tag">CULTURE</span>
+                                <h3 class="article-title">The Grid as Liberation</h3>
+                            </div>
+                            <div class="mt-10 flex justify-between items-end">
+                                <span class="h-uppercase opacity-50">M-Journal // Feb 15</span>
+                                <a href="#" class="h-uppercase underline">Read</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="h-uppercase">REPONO - TIRO // 2026</p>
+            <p class="text-[10px] mt-4 opacity-40 uppercase tracking-[0.5em]">Sam Lochrin</p>
+        </footer>
+    </main>
+
+    <script type="x-shader/vertex" id="vertex">#version 300 es
+        in vec3 position; in vec2 uv; out vec2 v_uv; void main() { gl_Position = vec4(position, 1.0); v_uv = uv; }
+    </script>
+    <script type="x-shader/fragment" id="fragment">#version 300 es
+        precision highp float; uniform vec2 u_resolution; uniform float u_time; in vec2 v_uv; out vec4 colour;
+        float hash(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+        float noise(vec2 p) {
+            vec2 i = floor(p); vec2 f = fract(p);
+            float a = hash(i); float b = hash(i + vec2(1.0, 0.0));
+            float c = hash(i + vec2(0.0, 1.0)); float d = hash(i + vec2(1.0, 1.0));
+            vec2 u = f * f * (3.0 - 2.0 * f);
+            return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+        }
+        void main() {
+            vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+            float n = noise(uv * 3.0 + u_time * 0.2);
+            colour = vec4(vec3(0.0), n * 0.12);
+        }
+    </script>
+</body>
+</html>
+
+<style is:global>
+    :root {
+        --brand-yellow: #ffff66;
+        --brand-black: #000000;
+        --radius: 0%;
+    }
+
+    html {
+        font-size: 16px;
+        scroll-behavior: smooth;
+    }
+
+    @media screen and (max-width: 768px) {
+        html { font-size: 14px; }
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+        font-family: 'Playfair Display', serif;
+        background-color: var(--brand-yellow);
+        color: var(--brand-black);
+        line-height: 1.4;
+        overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--brand-yellow); }
+    ::-webkit-scrollbar-thumb { background: var(--brand-black); }
+
+    header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 4vw, 3rem);
+        display: flex;
+        justify-content: flex-end;
+        pointer-events: none;
+    }
+
+    .header__button {
+        z-index: 102;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background-color: black;
+        border: 0;
+        cursor: pointer;
+        pointer-events: auto;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease;
+    }
+
+    .header__button:hover { transform: scale(1.1); }
+    .header__button[data-open='true'] { background-color: var(--brand-yellow); }
+
+    .header__nav {
+        background-color: black;
+        position: fixed;
+        z-index: 101;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        visibility: hidden;
+        clip-path: circle(var(--radius) at calc(100% - 55px) 65px);
+        transition: visibility 0s linear 0.5s;
+    }
+
+    .header__nav[data-active='true'] { visibility: visible; transition: visibility 0s; }
+
+    .header__menu-item { font-size: clamp(3rem, 8vh, 6rem); font-weight: 900; text-transform: uppercase; line-height: 1.1; }
+    .header__menu-item a { color: var(--brand-yellow); text-decoration: none; }
+    .header__menu-item a:hover { font-style: italic; text-decoration: line-through; }
+
+    #gl-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; opacity: 0.5; pointer-events: none; }
+
+    .halftone-hero {
+        position: relative;
+        width: 100%;
+        height: clamp(600px, 95vh, 1400px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        background-color: var(--brand-yellow);
+        background-image:
+            radial-gradient(circle at 20% 30%, #fef3c7 0%, transparent 50%),
+            radial-gradient(circle at 80% 70%, #f59e0b 0%, transparent 60%);
+        background-blend-mode: soft-light;
+        margin-bottom: 4rem;
+    }
+
+    .halftone-container { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+    .halftone-reveal { width: 100%; height: 100%; background-color: #111; mask: url(#halftone-mask); -webkit-mask: url(#halftone-mask); }
+    .halftone-title-container { position: relative; z-index: 10; text-align: center; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+    .title-base { color: #000; position: absolute; z-index: 1; }
+    .title-reveal { color: #fff; position: absolute; z-index: 2; pointer-events: none; mask: url(#halftone-mask); -webkit-mask: url(#halftone-mask); }
+
+    .page-container { max-width: 1400px; margin: 0 auto; padding: 4rem 2rem 8rem; }
+    .h-uppercase { font-size: 0.7rem; letter-spacing: 0.3ch; text-transform: uppercase; font-weight: 700; }
+    .article-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 2rem; margin-top: 4rem; }
+    .featured-article { grid-column: span 12; margin-bottom: 4rem; }
+    .article-card { grid-column: span 6; position: relative; background: transparent; transition: transform 0.4s ease; }
+    @media (max-width: 768px) { .article-card { grid-column: span 12; } }
+
+    .border-outer {
+        --corner-size: 2rem;
+        background: black;
+        padding: 1px;
+        clip-path: polygon(var(--corner-size) 0%, calc(100% - var(--corner-size)) 0%, 100% var(--corner-size), 100% calc(100% - var(--corner-size)), calc(100% - var(--corner-size)) 100%, var(--corner-size) 100%, 0% calc(100% - var(--corner-size)), 0% var(--corner-size));
+    }
+
+    .border-inner {
+        background: var(--brand-yellow);
+        padding: clamp(1.5rem, 4vw, 3rem);
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        clip-path: inherit;
+        transition: background-color 0.4s ease, filter 0.4s ease;
+    }
+
+    .article-card:hover { transform: translateY(-10px); }
+    .article-card:hover .border-inner { background-color: #ffff99; filter: brightness(1.05); }
+
+    .card-image-wrapper { height: 200px; overflow: hidden; margin-bottom: 1.5rem; clip-path: polygon(1rem 0, 100% 0, 100% calc(100% - 1rem), calc(100% - 1rem) 100%, 0 100%, 0 1rem); }
+    .card-image-wrapper img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.2); transition: 0.5s ease; }
+    .article-card:hover img { filter: grayscale(0); transform: scale(1.05); }
+
+    .article-tag { display: inline-block; border: 1px solid black; padding: 0.2rem 0.6rem; font-size: 0.65rem; margin-right: 0.5rem; margin-bottom: 0.5rem; }
+    .article-title { font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 900; line-height: 0.9; margin: 1rem 0; text-transform: uppercase; }
+
+    footer { background: black; color: var(--brand-yellow); padding: 6rem 2rem; text-align: center; }
+</style>
+
+<script>
+    import { Renderer, Uniform, Triangle, Program, Mesh, Vec2 } from "https://esm.sh/wtc-gl";
+
+    // UI Logic
+    const navBtn = document.querySelector('.nav-btn-js');
+    const nav = document.querySelector('.nav-js');
+    let menuOpen = false;
+
+    function animateRadius(start, end, duration) {
+        const startTime = performance.now();
+        function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 5);
+            const current = start + (end - start) * ease;
+            document.documentElement.style.setProperty('--radius', `${current}%`);
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    navBtn.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        navBtn.setAttribute('data-open', menuOpen.toString());
+        if (menuOpen) {
+            nav.setAttribute('data-active', 'true');
+            animateRadius(0, 150, 800);
+        } else {
+            animateRadius(150, 0, 600);
+            setTimeout(() => { if (!menuOpen) nav.setAttribute('data-active', 'false'); }, 600);
+        }
+    });
+
+    // Halftone Configuration
+    const hConfig = { spacing: 35, duration: 15, stagger: 0.2, multiplier: 0.85 };
+
+    function createHalftone() {
+        const maskGroup = document.querySelector("#mask-circles");
+        const container = document.querySelector(".halftone-hero");
+        if (!maskGroup || !container) return;
+        
+        maskGroup.innerHTML = "";
+        const width = container.clientWidth;
+        const height = container.clientHeight;
+        const cols = Math.ceil(width / hConfig.spacing) + 1;
+        const rows = Math.ceil(height / hConfig.spacing) + 1;
+        const stepX = width / (cols - 1);
+        const stepY = height / (rows - 1);
+        const maxR = Math.sqrt(stepX ** 2 + stepY ** 2) * hConfig.multiplier;
+        const centerRow = (rows - 1) / 2;
+        const centerCol = (cols - 1) / 2;
+        const fragment = document.createDocumentFragment();
+
+        for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+                const delay = Math.sqrt((r - centerRow) ** 2 + (c - centerCol) ** 2) * hConfig.stagger;
+                const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                circle.setAttribute("cx", (c * stepX).toString());
+                circle.setAttribute("cy", (r * stepY).toString());
+                circle.setAttribute("r", "0");
+                circle.setAttribute("fill", "white");
+                
+                const anim = document.createElementNS("http://www.w3.org/2000/svg", "animate");
+                anim.setAttribute("attributeName", "r");
+                anim.setAttribute("values", `0;${maxR};0;0`);
+                anim.setAttribute("keyTimes", "0;0.2;0.4;1");
+                anim.setAttribute("dur", `${hConfig.duration}s`);
+                anim.setAttribute("repeatCount", "indefinite");
+                anim.setAttribute("begin", `${delay}s`);
+                anim.setAttribute("calcMode", "spline");
+                anim.setAttribute("keySplines", "0.4 0 0.2 1; 0.4 0 0.2 1; 0.4 0 0.2 1");
+                
+                circle.appendChild(anim);
+                fragment.appendChild(circle);
+            }
+        }
+        maskGroup.appendChild(fragment);
+    }
+
+    window.addEventListener("load", createHalftone);
+    window.addEventListener("resize", () => setTimeout(createHalftone, 200));
+
+    // WebGL Background Noise
+    const canvas = document.getElementById('gl-canvas');
+    const dpr = window.devicePixelRatio || 2;
+    const dimensions = new Vec2();
+    const uniforms = {
+        u_time: new Uniform({ name: 'time', value: 0, kind: 'float' }),
+        u_resolution: new Uniform({ name: 'resolution', value: [0, 0], kind: 'float_vec2' })
+    };
+    
+    const renderer = new Renderer({ canvas, dpr });
+    const { gl } = renderer;
+    
+    const resize = () => {
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        dimensions.reset(w, h);
+        uniforms.u_resolution.value = dimensions.scaleNew(dpr).array;
+        renderer.dimensions = dimensions;
+    };
+    
+    window.addEventListener('resize', resize);
+    resize();
+    
+    const geometry = new Triangle(gl);
+    const program = new Program(gl, {
+        vertex: document.getElementById('vertex').innerText,
+        fragment: document.getElementById('fragment').innerText,
+        uniforms
+    });
+    
+    const mesh = new Mesh(gl, { geometry, program });
+    function render(t) {
+        requestAnimationFrame(render);
+        uniforms.u_time.value = t * 0.001;
+        renderer.render({ scene: mesh });
+    }
+    requestAnimationFrame(render);
+</script>

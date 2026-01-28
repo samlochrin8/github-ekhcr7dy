@@ -1,0 +1,381 @@
+---
+// Maecenas // Dicta // Quotes 2026 - Astro Conversion
+---
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maecenas // Dicta // Quotes 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="scroll-track">
+        <div class="scroll-thumb" id="scroll-thumb"></div>
+    </div>
+
+    <header>
+        <button class="header__button" id="nav-toggle" type="button"></button>
+        <nav class="header__nav" id="nav-menu">
+            <ul class="header__menu">
+                <li class="header__menu-item"><a href="#hero" class="nav-link-js">Dicta</a></li>
+                <li class="header__menu-item"><a href="#collection" class="nav-link-js">Fragments</a></li>
+                <li class="header__menu-item"><a href="#manifesto" class="nav-link-js">Manifesto</a></li>
+            </ul>
+            <div class="nav-archive-label">Archive // 2026</div>
+        </nav>
+    </header>
+
+    <main id="main-scroll">
+        <section class="snap-section" id="hero">
+            <div id="animation-viewport">
+                <div id="circle-container">
+                    {/* Generating the CSS bubble grid structure */}
+                    {[1, 3, 5, 7, 9, 11, 13, 15, 17, 15, 13, 11, 9, 7, 5, 3, 1].map((count) => (
+                        <div class="circles">
+                            {Array.from({ length: count }).map(() => (
+                                <div class="circle"></div>
+                            ))}
+                        </div>
+                    ))}
+                </div>
+            </div>
+
+            <div class="max-w-6xl mx-auto w-full text-center">
+                <p class="uppercase tracking-[0.5em] text-[10px] mb-6 opacity-60 font-black"></p>
+                <h1 class="hero-title">Quotes</h1>
+            </div>
+        </section>
+
+        <section class="snap-section" id="collection">
+            <div class="max-w-7xl mx-auto w-full">
+                <h2 class="uppercase font-black text-[9px] tracking-[0.6em] mb-12 border-b-[3px] border-black pb-3 inline-block">
+                    Fragmentary Collection // VOL. 01
+                </h2>
+
+                <div class="cards-container">
+                    <div class="card">
+                        <div class="card-bg-container geo-box-outer">
+                            <div class="geo-box-inner">
+                                <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=800&q=80" alt="Marcus Aurelius Sculpture" />
+                            </div>
+                        </div>
+                        <div class="card-content-overlay geo-box-outer">
+                            <div class="geo-box-inner">
+                                <div class="content-layout">
+                                    <h2 class="vertical-id">M. Aurelius</h2>
+                                    <div class="copy-block">
+                                        <h3>Stoic Philosophy</h3>
+                                        <h2>Color of Thought</h2>
+                                        <p>"The soul becomes dyed with the color of its thoughts. Your happiness depends on the quality of your mental landscape."</p>
+                                    </div>
+                                </div>
+                                <label class="card-toggle">
+                                    <input type="radio" name="fragment-accordion" checked />
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-bg-container geo-box-outer">
+                            <div class="geo-box-inner">
+                                <img src="https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?auto=format&fit=crop&w=800&q=80" alt="Woolf Aesthetic" />
+                            </div>
+                        </div>
+                        <div class="card-content-overlay geo-box-outer">
+                            <div class="geo-box-inner">
+                                <div class="content-layout">
+                                    <h2 class="vertical-id">V. Woolf</h2>
+                                    <div class="copy-block">
+                                        <h3>Stream of Consciousness</h3>
+                                        <h2>Weight of Silence</h2>
+                                        <p>"Alone together. What a fine thing it is to be alone together. To let the silence settle like dust in a quiet room."</p>
+                                    </div>
+                                </div>
+                                <label class="card-toggle">
+                                    <input type="radio" name="fragment-accordion" />
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                                    </svg>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="snap-section" id="manifesto">
+            <div class="max-w-4xl mx-auto text-center">
+                <div class="mb-12 flex justify-center">
+                    <div class="w-px h-40 bg-black opacity-20"></div>
+                </div>
+                <p class="uppercase tracking-[0.8em] text-[9px] mb-12 opacity-40 font-black">Concluding Fragment</p>
+                <h2 class="text-4xl md:text-7xl font-black uppercase italic leading-[0.85] mb-10">
+                    "Style is a way of saying who you are without having to speak."
+                </h2>
+                <div class="flex items-center justify-center gap-4">
+                    <div class="h-px w-10 bg-black"></div>
+                    <p class="uppercase tracking-widest text-[11px] font-black opacity-60">Fragment 099 // Rachel Zoe</p>
+                    <div class="h-px w-10 bg-black"></div>
+                </div>
+                <footer class="mt-32 opacity-20 text-[8px] uppercase tracking-[0.6em]">
+                    Maecenas Dicta // Tiro Archive // Established 2026
+                </footer>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
+
+<style is:global>
+    :root {
+        --color-background: #ffff66;
+        --color-text: rgba(0, 0, 0, 0.9);
+        --corner-size: 1.5rem;
+        --border-width: 1.5px;
+        --radius: 0%;
+        --image-column-width: 14rem;
+        --content-width: 26rem;
+        --cycle-speed: 8s;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    @media screen and (max-width: 768px) { html { font-size: 14px; } }
+
+    body {
+        font-family: 'Playfair Display', serif;
+        background-color: var(--color-background);
+        color: var(--color-text);
+        line-height: 1.4;
+        overflow: hidden;
+    }
+
+    main::-webkit-scrollbar { display: none; }
+    main {
+        scrollbar-width: none;
+        height: 100vh;
+        overflow-y: auto;
+        scroll-snap-type: y mandatory;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    section.snap-section {
+        height: 100vh;
+        min-height: 700px;
+        scroll-snap-align: center;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        padding: clamp(2rem, 8vh, 5rem) 2rem;
+        overflow: hidden;
+    }
+
+    /* Animation Styles */
+    #animation-viewport {
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        display: flex; align-items: center; justify-content: center;
+        z-index: 0; pointer-events: none;
+        animation: bgInversePulse var(--cycle-speed) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    #circle-container {
+        position: relative;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        transform: scale(6.5) rotate(-12deg);
+        width: 100%; height: 100%;
+    }
+
+    .circles { display: flex; flex-wrap: nowrap; justify-content: center; width: 100%; }
+    .circle {
+        position: relative;
+        width: 1.8rem; height: 1.8rem; margin: -0.05rem;
+        border-radius: 50%;
+        animation-duration: var(--cycle-speed);
+        animation-iteration-count: infinite;
+        animation-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    @keyframes bgInversePulse { 0%, 100% { background-color: #ffff66; } 50% { background-color: #000000; } }
+    @keyframes bubbleColorPulse { 0%, 100% { background-color: #000000; } 50% { background-color: #ffff66; } }
+    @keyframes circleSize { 0%, 100% { opacity: 0; transform: scale(0.1); } 15%, 85% { opacity: 1; } 50% { opacity: 1; transform: scale(1.25); } }
+    @keyframes circleSizeTwo { 0%, 100% { opacity: 1; transform: scale(1.25); } 35%, 65% { opacity: 1; } 50% { opacity: 0; transform: scale(0.1); } }
+
+    .circles:nth-child(odd) .circle { animation-name: circleSize, bubbleColorPulse; }
+    .circles:nth-child(even) .circle { animation-name: circleSizeTwo, bubbleColorPulse; }
+
+    /* Staggered Delays for 17 rows */
+    .circles:nth-child(1) .circle { animation-delay: -0.5s; }
+    .circles:nth-child(2) .circle { animation-delay: -1.0s; }
+    .circles:nth-child(3) .circle { animation-delay: -1.5s; }
+    .circles:nth-child(4) .circle { animation-delay: -2.0s; }
+    .circles:nth-child(5) .circle { animation-delay: -2.5s; }
+    .circles:nth-child(6) .circle { animation-delay: -3.0s; }
+    .circles:nth-child(7) .circle { animation-delay: -3.5s; }
+    .circles:nth-child(8) .circle { animation-delay: -4.0s; }
+    .circles:nth-child(9) .circle { animation-delay: -4.5s; }
+    .circles:nth-child(10) .circle { animation-delay: -4.0s; }
+    .circles:nth-child(11) .circle { animation-delay: -3.5s; }
+    .circles:nth-child(12) .circle { animation-delay: -3.0s; }
+    .circles:nth-child(13) .circle { animation-delay: -2.5s; }
+    .circles:nth-child(14) .circle { animation-delay: -2.0s; }
+    .circles:nth-child(15) .circle { animation-delay: -1.5s; }
+    .circles:nth-child(16) .circle { animation-delay: -1.0s; }
+    .circles:nth-child(17) .circle { animation-delay: -0.5s; }
+
+    .hero-title {
+        position: relative; z-index: 10;
+        font-size: clamp(4rem, 15vw, 10rem); font-weight: 900;
+        text-transform: uppercase; line-height: 0.8; letter-spacing: -0.05em;
+        animation: titleColorSync var(--cycle-speed) cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+    }
+
+    @keyframes titleColorSync {
+        0%, 100% { color: #000000; text-shadow: 0 0 70px #ffff66, 0 0 140px #ffff66; }
+        50% { color: #ffff66; text-shadow: 0 0 70px #000000; }
+    }
+
+    header {
+        position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+        padding: clamp(1.5rem, 4vh, 3rem) clamp(1.5rem, 4vw, 3rem);
+        display: flex; justify-content: flex-end; pointer-events: none;
+    }
+
+    .header__button {
+        z-index: 102; width: 50px; height: 50px; border-radius: 50%;
+        background-color: black; border: 0; cursor: pointer; pointer-events: auto;
+        transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s;
+    }
+    .header__button:hover { transform: scale(1.1); }
+    .header__button[data-open='true'] { background-color: var(--color-background); }
+
+    .header__nav {
+        background-color: black; position: fixed; z-index: 101;
+        top: 0; left: 0; width: 100%; height: 100%;
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        visibility: hidden;
+        clip-path: circle(var(--radius) at calc(100% - 55px) 65px);
+        transition: visibility 0s linear 0.5s;
+    }
+    .header__nav[data-active='true'] { visibility: visible; transition: visibility 0s; }
+    .header__menu { list-style: none; text-align: center; }
+    .header__menu-item { font-size: clamp(3rem, 8vh, 6rem); line-height: 1.1; font-weight: 900; text-transform: uppercase; }
+    .header__menu-item a { color: var(--color-background); text-decoration: none; transition: font-style 0.2s; }
+    .header__menu-item a:hover { font-style: italic; text-decoration: line-through; }
+    .nav-archive-label { margin-top: 2rem; color: #ffff66; opacity: 0.3; font-size: 0.75rem; letter-spacing: 0.3ch; text-transform: uppercase; }
+
+    .geo-box-outer {
+        clip-path: polygon(var(--corner-size) 0%, calc(100% - var(--corner-size)) 0%, 100% var(--corner-size), 100% calc(100% - var(--corner-size)), calc(100% - var(--corner-size)) 100%, var(--corner-size) 100%, 0% calc(100% - var(--corner-size)), 0% var(--corner-size));
+        background: var(--color-text); padding: var(--border-width);
+    }
+    .geo-box-inner { clip-path: inherit; background: var(--color-background); flex-grow: 1; width: 100%; height: 100%; overflow: hidden; }
+
+    .cards-container { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 2.5rem; width: 100%; }
+    .card {
+        display: grid; position: relative;
+        grid-template-columns: var(--image-column-width) calc(2.5 * var(--corner-size));
+        transition: grid-template-columns 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        height: 32rem; max-width: calc(100vw - 4rem);
+    }
+    .card-bg-container { grid-column: 1 / -1; grid-row: 1; }
+    .card-bg-container img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.1); transition: transform 0.8s cubic-bezier(0.19, 1, 0.22, 1), filter 0.8s ease; }
+    .card:hover .card-bg-container img { transform: scale(1.05); filter: grayscale(0.4); }
+
+    .content-layout {
+        display: flex; gap: 2.5rem; position: absolute;
+        top: 2rem; left: 2rem; height: calc(100% - 7rem);
+        width: var(--content-width); transform: translateX(-1rem);
+        transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .copy-block {
+        display: flex; flex-direction: column; gap: 1.5rem; opacity: 0;
+        transform: translateX(1rem); transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .copy-block h2 { font-size: 2.25rem; font-weight: 900; text-transform: uppercase; line-height: 0.9; }
+    .copy-block h3 { font-size: 0.75rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.2em; opacity: 0.5; }
+    .copy-block p { font-size: 1.25rem; font-style: italic; line-height: 1.4; color: rgba(0, 0, 0, 0.8); }
+
+    .vertical-id { writing-mode: vertical-lr; transform: rotate(180deg); text-transform: uppercase; font-weight: 900; font-size: 1.75rem; white-space: nowrap; transition: opacity 0.3s ease; }
+    .card-toggle { position: absolute; bottom: 0; left: 0; padding: 1.5rem; cursor: pointer; z-index: 30; }
+    .card-toggle input { display: none; }
+    .card-toggle svg { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); stroke: var(--color-text); }
+
+    .card:has(input:checked) { grid-template-columns: var(--image-column-width) var(--content-width); }
+    .card:has(input:checked) .content-layout { transform: translateX(-6.5rem); }
+    .card:has(input:checked) .copy-block { opacity: 1; transform: translateX(0); transition-delay: 0.1s; }
+    .card:has(input:checked) .vertical-id { opacity: 0; }
+    .card:has(input:checked) .card-toggle svg { transform: rotate(45deg); }
+
+    .scroll-track { position: fixed; right: 2rem; top: 50%; transform: translateY(-50%); width: 1px; height: 20vh; background: rgba(0,0,0,0.1); z-index: 90; }
+    .scroll-thumb { position: absolute; top: 0; right: -1px; width: 3px; height: 25%; background: black; transition: top 0.1s linear; }
+
+    @media screen and (max-width: 900px) {
+        .cards-container { flex-direction: column; align-items: stretch; }
+        .card { height: auto; grid-template-columns: 100% !important; }
+        .card-bg-container { height: 18rem; }
+        .content-layout { position: static; transform: none !important; width: 100%; height: auto; padding: 2rem; background: var(--color-background); border-top: 1.5px solid black; }
+        .vertical-id { display: none; }
+        .copy-block { opacity: 1; transform: none; }
+        .card-toggle { display: none; }
+    }
+</style>
+
+<script>
+    const navBtn = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+    const mainScroll = document.getElementById('main-scroll');
+    const scrollThumb = document.getElementById('scroll-thumb');
+    let menuOpen = false;
+
+    function animateRadius(start, end, duration) {
+        const startTime = performance.now();
+        function update(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const ease = 1 - Math.pow(1 - progress, 5);
+            const current = start + (end - start) * ease;
+            document.documentElement.style.setProperty('--radius', `${current}%`);
+            if (progress < 1) requestAnimationFrame(update);
+        }
+        requestAnimationFrame(update);
+    }
+
+    navBtn?.addEventListener('click', () => {
+        menuOpen = !menuOpen;
+        navBtn.setAttribute('data-open', menuOpen.toString());
+        if (menuOpen) {
+            navMenu?.setAttribute('data-active', 'true');
+            animateRadius(0, 150, 900);
+        } else {
+            animateRadius(150, 0, 700);
+            setTimeout(() => { if (!menuOpen) navMenu?.setAttribute('data-active', 'false'); }, 700);
+        }
+    });
+
+    // Close menu when clicking nav links
+    document.querySelectorAll('.nav-link-js').forEach(link => {
+        link.addEventListener('click', () => {
+            if (menuOpen) navBtn?.click();
+        });
+    });
+
+    mainScroll?.addEventListener('scroll', () => {
+        const scrollTop = mainScroll.scrollTop;
+        const scrollHeight = mainScroll.scrollHeight - mainScroll.clientHeight;
+        const scrollPercent = (scrollTop / scrollHeight) * 75;
+        if (scrollThumb) scrollThumb.style.top = `${scrollPercent}%`;
+    });
+</script>

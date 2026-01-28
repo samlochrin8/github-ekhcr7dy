@@ -1,0 +1,78 @@
+---
+// src/components/Navigation.astro
+---
+<header>
+    <button class="header__button nav-btn-js" type="button" data-open="false"></button>
+    <nav class="header__nav nav-js" data-active="false">
+        <ul class="header__menu">
+            <li class="header__menu-item"><a href="/" class="nav-link-js">Home</a></li>
+            <li class="header__menu-item"><a href="/#shelf" class="nav-link-js">Shelf</a></li>
+            <li class="header__menu-item"><a href="/articles" class="nav-link-js">Articles</a></li>
+            <li class="header__menu-item"><a href="/quotes" class="nav-link-js">Quotes</a></li>
+        </ul>
+        <div class="archive-label">Archive // 2026</div>
+    </nav>
+</header>
+
+<style>
+    /* Navigation specific styles only */
+    header { position: fixed; top: 0; left: 0; width: 100%; z-index: 100; padding: clamp(1.5rem, 4vh, 3rem); display: flex; justify-content: flex-end; pointer-events: none; }
+    .header__button { z-index: 102; width: 50px; height: 50px; border-radius: 50%; background-color: black; border: 0; cursor: pointer; pointer-events: auto; position: relative; transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .header__button[data-open='true'] { background-color: #ffff66; }
+    .header__nav { background-color: black; position: fixed; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; visibility: hidden; clip-path: circle(var(--radius) at calc(100% - 55px) 65px); transition: visibility 0s linear 0.5s; z-index: 101; }
+    .header__nav[data-active='true'] { visibility: visible; transition: visibility 0s; }
+    .header__menu { list-style: none; text-align: center; }
+    .header__menu-item { font-size: clamp(3rem, 8vh, 6rem); font-weight: 900; text-transform: uppercase; }
+    .header__menu-item a { color: #ffff66; text-decoration: none; }
+    .archive-label { padding: 2rem; color: #ffff66; opacity: 0.3; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 0.2em; }
+</style>
+
+<script>
+    // This script runs on every page where the component is included
+    const initNav = () => {
+        const navBtn = document.querySelector('.nav-btn-js');
+        const nav = document.querySelector('.nav-js');
+        const links = document.querySelectorAll('.nav-link-js');
+        
+        if (!navBtn || !nav) return;
+
+        let menuOpen = false;
+
+        function animateRadius(start, end, duration) {
+            const startTime = performance.now();
+            function update(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const ease = 1 - Math.pow(1 - progress, 5);
+                const current = start + (end - start) * ease;
+                document.documentElement.style.setProperty('--radius', `${current}%`);
+                if (progress < 1) requestAnimationFrame(update);
+            }
+            requestAnimationFrame(update);
+        }
+
+        navBtn.addEventListener('click', () => {
+            menuOpen = !menuOpen;
+            navBtn.setAttribute('data-open', menuOpen.toString());
+            if (menuOpen) {
+                nav.setAttribute('data-active', 'true');
+                animateRadius(0, 150, 800);
+            } else {
+                animateRadius(150, 0, 600);
+                setTimeout(() => { if (!menuOpen) nav.setAttribute('data-active', 'false'); }, 600);
+            }
+        });
+
+        links.forEach(link => {
+            link.addEventListener('click', () => {
+                if (menuOpen) navBtn.dispatchEvent(new Event('click'));
+            });
+        });
+    };
+
+    // Initialize on first load
+    initNav();
+
+    // Re-initialize if you decide to use Astro's View Transitions later
+    document.addEventListener('astro:after-swap', initNav);
+</script>
